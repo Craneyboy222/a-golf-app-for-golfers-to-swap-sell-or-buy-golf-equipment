@@ -1,0 +1,128 @@
+openapi: 3.0.0
+info:
+  title: Golf Equipment Marketplace API
+  description: Comprehensive API documentation for Golf Equipment Marketplace
+  version: '1.0'
+paths:
+  /api/listings:
+    get:
+      summary: Retrieves a list of all equipment listings
+      parameters:
+        - name: category
+          in: query
+          description: Category to filter listings
+          required: false
+          schema:
+            type: string
+        - name: condition
+          in: query
+          description: Condition to filter listings
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of equipment listings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Listing'
+    post:
+      summary: Creates a new listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewListing'
+      responses:
+        '201':
+          description: Listing created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+  /api/users/register:
+    post:
+      summary: Registers a new user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewUser'
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+components:
+  schemas:
+    Listing:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        condition:
+          type: string
+        images:
+          type: array
+          items:
+            type: string
+    NewListing:
+      type: object
+      required:
+        - title
+        - description
+        - price
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        condition:
+          type: string
+        images:
+          type: array
+          items:
+            type: string
+    NewUser:
+      type: object
+      required:
+        - username
+        - password
+        - email
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        email:
+          type: string
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+        profile_picture:
+          type: string

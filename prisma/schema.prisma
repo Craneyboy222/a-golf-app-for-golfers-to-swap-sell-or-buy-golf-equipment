@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id             Int       @id @default(autoincrement())
+  username       String    @unique
+  passwordHash   String
+  email          String    @unique
+  profilePicture String?
+  createdAt      DateTime  @default(now())
+  listings       Listing[]
+  messagesSent   Message[] @relation("MessageSender")
+  messagesReceived Message[] @relation("MessageReceiver")
+  reviewsGiven   Review[] @relation("ReviewReviewer")
+  reviewsReceived Review[] @relation("ReviewReviewee")
+  wishlists      Wishlist[]
+}
+
+model Listing {
+  id          Int      @id @default(autoincrement())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      Int
+  title       String
+  description String
+  price       Float
+  category    String
+  condition   String
+  images      String[]
+  createdAt   DateTime @default(now())
+  wishlists   Wishlist[]
+}
+
+model Message {
+  id         Int      @id @default(autoincrement())
+  sender     User     @relation("MessageSender", fields: [senderId], references: [id])
+  senderId   Int
+  receiver   User     @relation("MessageReceiver", fields: [receiverId], references: [id])
+  receiverId Int
+  content    String
+  sentAt     DateTime @default(now())
+}
+
+model Review {
+  id          Int      @id @default(autoincrement())
+  reviewer    User     @relation("ReviewReviewer", fields: [reviewerId], references: [id])
+  reviewerId  Int
+  reviewee    User     @relation("ReviewReviewee", fields: [revieweeId], references: [id])
+  revieweeId  Int
+  rating      Int
+  comment     String?
+  createdAt   DateTime @default(now())
+}
+
+model Wishlist {
+  id        Int     @id @default(autoincrement())
+  user      User    @relation(fields: [userId], references: [id])
+  userId    Int
+  listing   Listing @relation(fields: [listingId], references: [id])
+  listingId Int
+  addedAt   DateTime @default(now())
+}
+
+@@index([username], name: "username_idx")
+@@index([email], name: "email_idx")
+@@index([userId, title], name: "user_listing_idx")
+@@index([senderId, receiverId], name: "message_idx")
+@@index([reviewerId, revieweeId], name: "review_idx")
+@@index([userId, listingId], name: "wishlist_idx")

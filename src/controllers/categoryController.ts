@@ -1,0 +1,1 @@
+/* Category controller - Placeholder as category management is not explicitly mentioned in the specification. */

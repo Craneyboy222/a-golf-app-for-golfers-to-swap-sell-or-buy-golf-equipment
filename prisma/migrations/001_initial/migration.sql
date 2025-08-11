@@ -1,0 +1,5 @@
+CREATE TABLE users (id SERIAL PRIMARY KEY, username VARCHAR(50) UNIQUE, password_hash VARCHAR(255), email VARCHAR(100) UNIQUE, profile_picture VARCHAR(255), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE listings (id SERIAL PRIMARY KEY, user_id INTEGER REFERENCES users(id), title VARCHAR(100), description TEXT, price DECIMAL(10, 2), category VARCHAR(50), condition VARCHAR(50), images TEXT[], created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE messages (id SERIAL PRIMARY KEY, sender_id INTEGER REFERENCES users(id), receiver_id INTEGER REFERENCES users(id), content TEXT, sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE reviews (id SERIAL PRIMARY KEY, reviewer_id INTEGER REFERENCES users(id), reviewee_id INTEGER REFERENCES users(id), rating INTEGER CHECK (rating >= 1 AND rating <= 5), comment TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE wishlists (id SERIAL PRIMARY KEY, user_id INTEGER REFERENCES users(id), listing_id INTEGER REFERENCES listings(id), added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);

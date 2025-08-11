@@ -1,0 +1,7 @@
+{
+  "agent": {
+    "name": "Golf Equipment AI",
+    "version": "1.0.0",
+    "capabilities": ["recommendation", "price analysis", "trend analysis"]
+  }
+}

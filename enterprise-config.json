@@ -1,0 +1,15 @@
+{
+  "security": {
+    "enableCSRFProtection": true,
+    "contentSecurityPolicy": "default-src 'self'; img-src 'self' https://s3.amazonaws.com;",
+    "xssProtection": true
+  },
+  "performance": {
+    "caching": {
+      "maxAge": 3600
+    }
+  },
+  "scalability": {
+    "autoscale": true
+  }
+}

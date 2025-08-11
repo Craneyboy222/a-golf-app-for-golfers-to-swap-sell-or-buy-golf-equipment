@@ -1,0 +1,15 @@
+name: Security Scans
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Run security scans
+      uses: snyk/actions/node@master
+      with:
+        args: --all-projects
